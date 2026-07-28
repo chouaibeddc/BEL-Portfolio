@@ -1,10 +1,8 @@
 // src/components/SkillBadge/SkillBadge.tsx
 
 import styled from "styled-components";
-import type { SkillItem } from "../skills/skills.types";
-
 interface SkillBadgeProps {
-  skill: SkillItem;
+  skill: string;
 }
 
 const StyledBadge = styled.span`
@@ -44,12 +42,5 @@ const StyledBadge = styled.span`
 `;
 
 export default function SkillBadge({ skill }: SkillBadgeProps) {
-  const Icon = skill.icon;
-
-  return (
-    <StyledBadge>
-      {Icon ? <Icon /> : null}
-      {skill.name}
-    </StyledBadge>
-  );
+  return <StyledBadge>{skill}</StyledBadge>;
 }

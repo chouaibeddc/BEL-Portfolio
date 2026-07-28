@@ -8,11 +8,7 @@ import ContactForm from "./sections/ContactForm";
 import CompaniesSection from "./sections/CompaniesSection";
 import SkillsSection from "./sections/SkillsSection";
 import ProjectsSection from "./sections/ProjectsSection";
-import TestimonialsSection from "./sections/TestimonialsSection";
-// import About from "./sections/About";
-// import Services from "./sections/Services";
-// import Projects from "./sections/Projects";
-// import Contact from "./sections/Contact";
+//import TestimonialsSection from "./sections/TestimonialsSection";
 
 const HomeContainer = styled.main`
   overflow-x: hidden;
@@ -28,7 +24,7 @@ export default function Home() {
       <SkillsSection />
       <ProjectsSection />
       <CompaniesSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <ContactForm />
     </HomeContainer>
   );

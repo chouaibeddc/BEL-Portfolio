@@ -6,6 +6,7 @@ import SectionLabel from "../../../materials/SectionLabel";
 import ProjectCarousel from "../../../assets/projects/ProjectCarousel";
 import { SAMPLE_PROJECTS } from "../../../assets/projects/projects.data";
 import type { Project } from "../../../assets/projects/projects.types";
+import { useTranslation } from "react-i18next";
 
 const Section = styled.section`
   padding: ${({ theme }) => theme.spacing.section} 0;
@@ -58,19 +59,17 @@ interface ProjectsSectionProps {
 }
 
 export default function ProjectsSection({
-  eyebrow = "Projects",
-  title = "Things I Have Built",
-  description = "A selection of real-world and personal projects. Click a card to see the full case study.",
   projects = SAMPLE_PROJECTS,
   onSelectProject,
 }: ProjectsSectionProps) {
+  const { t } = useTranslation();
   return (
     <Section>
       <Container>
         <Header>
-          <SectionLabel>{eyebrow}</SectionLabel>
-          <Heading>{title}</Heading>
-          <Description>{description}</Description>
+          <SectionLabel>{t("Projects Section Label")}</SectionLabel>
+          <Heading>{t("Projects Heading")}</Heading>
+          <Description>{t("Projects Description")}</Description>
         </Header>
 
         <ProjectCarousel projects={projects} onSelect={onSelectProject} />

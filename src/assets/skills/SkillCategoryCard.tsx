@@ -2,8 +2,8 @@
 
 import styled from "styled-components";
 import SkillBadge from "./SkillBadge";
-import { normalizeSkill } from "./skills.types";
 import type { SkillCategory } from "./skills.types";
+import renderIcon from "../../functions/renderIcon";
 
 interface SkillCategoryCardProps {
   category: SkillCategory;
@@ -60,25 +60,23 @@ const BadgeList = styled.div`
   gap: ${({ theme }) => theme.spacing.xs};
 `;
 
+const SKILL_CATEGORY_ICON_SIZE = 23;
 export default function SkillCategoryCard({
   category,
 }: SkillCategoryCardProps) {
-  const Icon = category.icon;
-
   return (
     <Card>
-      {Icon ? (
+      {category.icon ? (
         <IconBadge>
-          <Icon size={23} />
+          {renderIcon(category.icon, SKILL_CATEGORY_ICON_SIZE)}
         </IconBadge>
       ) : null}
 
       <CategoryTitle>{category.title}</CategoryTitle>
 
       <BadgeList>
-        {category.skills.map((skill) => {
-          const normalized = normalizeSkill(skill);
-          return <SkillBadge skill={normalized} />;
+        {category.skills.map((skill: string) => {
+          return <SkillBadge skill={skill} />;
         })}
       </BadgeList>
     </Card>

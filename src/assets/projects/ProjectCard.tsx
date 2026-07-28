@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { FiArrowUpRight } from "react-icons/fi";
 
 import type { Project } from "./projects.types";
+import { useTranslation } from "react-i18next";
 
 interface ProjectCardProps {
   project: Project;
@@ -185,6 +186,8 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
     }
   };
 
+  const { t } = useTranslation();
+
   return (
     <CardButton
       role="button"
@@ -197,7 +200,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       <Overlay />
 
       <KindBadge $kind={project.kind}>
-        {project.kind === "real" ? "Real project" : "Personal project"}
+        {project.kind === "real" ? t("Projects Real") : t("Projects Personal")}
       </KindBadge>
 
       <CtaBubble aria-hidden="true">

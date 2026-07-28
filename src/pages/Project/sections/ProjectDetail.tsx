@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styled, { useTheme } from "styled-components";
+import styled, { useTheme, keyframes } from "styled-components";
 import type { ReactNode } from "react";
 import {
   FiExternalLink,
@@ -20,9 +20,9 @@ import {
 
 import Button from "../../../materials/Button";
 import SecondaryButton from "../../../materials/SecondaryButton";
+import SectionTitle from "../../../materials/SectionTitle";
 
 // ==================== TYPES ====================
-
 export interface ProjectFeature {
   icon: ReactNode;
   title: string;
@@ -74,6 +74,28 @@ interface ProjectDetailProps {
   project: ProjectData;
 }
 
+// ==================== ANIMATIONS ====================
+const fadeInUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const float = keyframes`
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+`;
+
+const pulseGlow = keyframes`
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+`;
+
 // ==================== STYLED COMPONENTS ====================
 
 const PageContainer = styled.div`
@@ -81,12 +103,54 @@ const PageContainer = styled.div`
   margin: 0 auto;
   padding: ${({ theme }) => `${theme.spacing.xl} ${theme.spacing.md}`};
   font-family: ${({ theme }) => theme.typography.family.body};
+  position: relative;
+  overflow-x: hidden;
+
+  /* Subtle Background Shapes */
+  &::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+      circle,
+      ${({ theme }) => theme.colors.accent}25 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    animation: ${pulseGlow} 8s ease-in-out infinite;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 10%;
+    left: -200px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(
+      circle,
+      ${({ theme }) => theme.colors.primary}15 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    animation: ${float} 10s ease-in-out infinite;
+  }
 `;
 
 const Breadcrumbs = styled.nav`
   font-size: ${({ theme }) => theme.typography.size.bodySmall};
   color: ${({ theme }) => theme.colors.text.light};
   margin-bottom: ${({ theme }) => theme.spacing.xl};
+  position: relative;
+  z-index: 1;
+  animation: ${fadeInUp} 0.5s ease-out forwards;
 
   span {
     color: ${({ theme }) => theme.colors.text.secondary};
@@ -99,6 +163,8 @@ const HeaderGrid = styled.div`
   grid-template-columns: 1fr 1.2fr;
   gap: ${({ theme }) => theme.spacing.xxl};
   margin-bottom: ${({ theme }) => theme.spacing.xxl};
+  position: relative;
+  z-index: 1;
 
   @media (max-width: 992px) {
     grid-template-columns: 1fr;
@@ -109,28 +175,46 @@ const TextColumn = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
+  animation: ${fadeInUp} 0.6s ease-out 0.1s forwards;
+  opacity: 0;
 `;
 
 const Badge = styled.span`
   display: inline-block;
-  background: ${({ theme }) => theme.colors.background.footer};
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.colors.background.footer},
+    ${({ theme }) => theme.colors.white}
+  );
   color: ${({ theme }) => theme.colors.primary};
   font-size: ${({ theme }) => theme.typography.size.caption};
   font-weight: ${({ theme }) => theme.typography.weight.semiBold};
   padding: ${({ theme }) => `${theme.spacing.xxs} ${theme.spacing.sm}`};
-  border-radius: ${({ theme }) => theme.radius.xs};
+  border-radius: ${({ theme }) => theme.radius.round};
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   margin-bottom: ${({ theme }) => theme.spacing.md};
   width: fit-content;
+  border: 1px solid ${({ theme }) => theme.colors.border.normal};
+  box-shadow: ${({ theme }) => theme.shadows.xs};
 `;
 
 const Title = styled.h1`
   font-family: ${({ theme }) => theme.typography.family.heading};
-  font-size: ${({ theme }) => theme.typography.size.h1};
+  font-size: clamp(36px, 5vw, ${({ theme }) => theme.typography.size.h1});
   color: ${({ theme }) => theme.colors.text.primary};
   margin: 0 0 ${({ theme }) => theme.spacing.xs} 0;
   line-height: 1.1;
+
+  /* Subtle gradient text effect */
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.colors.text.primary} 0%,
+    ${({ theme }) => theme.colors.primary} 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 `;
 
 const Subtitle = styled.h2`
@@ -142,11 +226,11 @@ const Subtitle = styled.h2`
 `;
 
 const Description = styled.p`
-  font-size: ${({ theme }) => theme.typography.size.body};
+  font-size: ${({ theme }) => theme.typography.size.bodyLarge};
   color: ${({ theme }) => theme.colors.text.secondary};
   line-height: ${({ theme }) => theme.typography.lineHeight.body};
   margin: 0 0 ${({ theme }) => theme.spacing.xl} 0;
-  max-width: 500px;
+  max-width: 540px;
 `;
 
 const ButtonGroup = styled.div`
@@ -164,7 +248,7 @@ const IconOnlyButton = styled.button`
   height: 48px;
   border: 1.5px solid ${({ theme }) => theme.colors.border.normal};
   border-radius: ${({ theme }) => theme.radius.sm};
-  background: transparent;
+  background: ${({ theme }) => theme.colors.white};
   color: ${({ theme }) => theme.colors.text.primary};
   cursor: pointer;
   transition: all ${({ theme }) => theme.transitions.normal};
@@ -174,23 +258,43 @@ const IconOnlyButton = styled.button`
     border-color: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.primary};
     background: ${({ theme }) => theme.colors.background.section};
+    transform: translateY(-2px);
+    box-shadow: ${({ theme }) => theme.shadows.sm};
   }
 `;
 
 // --- Carousel ---
 const CarouselColumn = styled.div`
   position: relative;
+  animation: ${fadeInUp} 0.6s ease-out 0.2s forwards;
+  opacity: 0;
 `;
 
 const CarouselWrapper = styled.div`
   position: relative;
-  background: ${({ theme }) => theme.colors.background.section};
+  background: ${({ theme }) => theme.colors.background.card};
+  border: 1px solid ${({ theme }) => theme.colors.border.light};
   border-radius: ${({ theme }) => theme.radius.lg};
   padding: ${({ theme }) => theme.spacing.xl};
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 380px;
+  box-shadow: ${({ theme }) => theme.shadows.md};
+  overflow: hidden;
+
+  /* Subtle grid pattern */
+  background-image:
+    linear-gradient(
+      ${({ theme }) => theme.colors.border.light} 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      ${({ theme }) => theme.colors.border.light} 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
 `;
 
 const MainImage = styled.img`
@@ -198,19 +302,24 @@ const MainImage = styled.img`
   max-height: 340px;
   object-fit: contain;
   border-radius: ${({ theme }) => theme.radius.sm};
+  transition: transform ${({ theme }) => theme.transitions.slow};
+
+  &:hover {
+    transform: scale(1.02);
+  }
 `;
 
 const NavButton = styled.button<{ $position: "left" | "right" }>`
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  ${({ $position }) =>
-    $position === "left" ? "left: -20px;" : "right: -20px;"}
+  ${({ $position }) => ($position === "left" ? "left: 16px;" : "right: 16px;")}
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1.5px solid ${({ theme }) => theme.colors.border.normal};
-  background: ${({ theme }) => theme.colors.white};
+  border: 1px solid ${({ theme }) => theme.colors.border.normal};
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
   color: ${({ theme }) => theme.colors.text.primary};
   font-size: 20px;
   cursor: pointer;
@@ -219,11 +328,13 @@ const NavButton = styled.button<{ $position: "left" | "right" }>`
   justify-content: center;
   transition: all ${({ theme }) => theme.transitions.normal};
   z-index: 2;
+  box-shadow: ${({ theme }) => theme.shadows.sm};
 
   &:hover {
     background: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.white};
     border-color: ${({ theme }) => theme.colors.primary};
+    transform: translateY(-50%) scale(1.1);
   }
 `;
 
@@ -232,6 +343,7 @@ const ThumbnailsContainer = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
   margin-top: ${({ theme }) => theme.spacing.lg};
   justify-content: center;
+  flex-wrap: wrap;
 `;
 
 const Thumbnail = styled.img<{ $isActive: boolean }>`
@@ -243,31 +355,41 @@ const Thumbnail = styled.img<{ $isActive: boolean }>`
     ${({ $isActive, theme }) =>
       $isActive ? theme.colors.primary : "transparent"};
   cursor: pointer;
-  opacity: ${({ $isActive }) => ($isActive ? 1 : 0.6)};
+  opacity: ${({ $isActive }) => ($isActive ? 1 : 0.5)};
   transition: all ${({ theme }) => theme.transitions.normal};
   background: ${({ theme }) => theme.colors.background.card};
 
   &:hover {
     opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: ${({ theme }) => theme.shadows.sm};
   }
 `;
 
 // --- Details Bar ---
 const DetailsBar = styled.div`
-  background: ${({ theme }) => theme.colors.background.section};
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid ${({ theme }) => theme.colors.border.light};
   border-radius: ${({ theme }) => theme.radius.md};
-  padding: ${({ theme }) => theme.spacing.lg} ${({ theme }) => theme.spacing.xl};
+  padding: ${({ theme }) => `${theme.spacing.lg} ${theme.spacing.xl}`};
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: ${({ theme }) => theme.spacing.lg};
   margin-bottom: ${({ theme }) => theme.spacing.xxl};
+  position: relative;
+  z-index: 1;
+  box-shadow: ${({ theme }) => theme.shadows.xs};
+  animation: ${fadeInUp} 0.6s ease-out 0.3s forwards;
+  opacity: 0;
 
   @media (max-width: 1024px) {
     grid-template-columns: repeat(3, 1fr);
   }
   @media (max-width: 600px) {
     grid-template-columns: repeat(2, 1fr);
+    padding: ${({ theme }) => theme.spacing.md};
   }
 `;
 
@@ -275,6 +397,11 @@ const DetailItem = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xxs};
+  transition: transform ${({ theme }) => theme.transitions.fast};
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 `;
 
 const DetailLabel = styled.div`
@@ -283,29 +410,31 @@ const DetailLabel = styled.div`
   gap: ${({ theme }) => theme.spacing.xxs};
   font-size: ${({ theme }) => theme.typography.size.caption};
   color: ${({ theme }) => theme.colors.text.light};
-  font-weight: ${({ theme }) => theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.semiBold};
   text-transform: uppercase;
   letter-spacing: 0.05em;
 
   svg {
     font-size: 14px;
+    color: ${({ theme }) => theme.colors.primary};
   }
 `;
 
 const DetailValue = styled.div`
   font-size: ${({ theme }) => theme.typography.size.body};
   color: ${({ theme }) => theme.colors.text.primary};
-  font-weight: ${({ theme }) => theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.bold};
 `;
 
 const StatusBadge = styled.span`
-  background: #e8f5e9;
+  background: ${({ theme }) => theme.colors.state.success}15;
   color: ${({ theme }) => theme.colors.state.success};
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: ${({ theme }) => theme.radius.round};
   font-size: ${({ theme }) => theme.typography.size.bodySmall};
   font-weight: ${({ theme }) => theme.typography.weight.semiBold};
   width: fit-content;
+  border: 1px solid ${({ theme }) => theme.colors.state.success}30;
 `;
 
 // --- Main Content Grid ---
@@ -313,6 +442,8 @@ const ContentGrid = styled.div`
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: ${({ theme }) => theme.spacing.xxl};
+  position: relative;
+  z-index: 1;
 
   @media (max-width: 992px) {
     grid-template-columns: 1fr;
@@ -336,17 +467,15 @@ const Section = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.lg};
-`;
+  animation: ${fadeInUp} 0.6s ease-out forwards;
+  opacity: 0;
 
-const SectionTitle = styled.h3`
-  font-family: ${({ theme }) => theme.typography.family.heading};
-  font-size: ${({ theme }) => theme.typography.size.h5};
-  color: ${({ theme }) => theme.colors.primary};
-  margin: 0;
+  /* Staggered animation delays handled inline or via nth-child if needed, 
+     but a general fade-in works beautifully here */
 `;
 
 const SectionText = styled.p`
-  font-size: ${({ theme }) => theme.typography.size.body};
+  font-size: ${({ theme }) => theme.typography.size.bodyLarge};
   color: ${({ theme }) => theme.colors.text.secondary};
   line-height: ${({ theme }) => theme.typography.lineHeight.body};
   margin: 0;
@@ -367,18 +496,57 @@ const FeaturesGrid = styled.div`
 `;
 
 const FeatureCard = styled.div`
-  background: ${({ theme }) => theme.colors.background.section};
+  background: ${({ theme }) => theme.colors.background.card};
+  border: 1px solid ${({ theme }) => theme.colors.border.light};
   border-radius: ${({ theme }) => theme.radius.md};
   padding: ${({ theme }) => theme.spacing.lg};
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xs};
+  transition: all ${({ theme }) => theme.transitions.normal};
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: ${({ theme }) => theme.shadows.md};
+    border-color: ${({ theme }) => theme.colors.primary};
+  }
+
+  /* Top accent line on hover */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      ${({ theme }) => theme.colors.primary},
+      ${({ theme }) => theme.colors.accent}
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform ${({ theme }) => theme.transitions.normal};
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
 `;
 
 const FeatureIcon = styled.div`
-  font-size: 24px;
+  font-size: 28px;
   color: ${({ theme }) => theme.colors.primary};
-  margin-bottom: ${({ theme }) => theme.spacing.xxs};
+  margin-bottom: ${({ theme }) => theme.spacing.xs};
+  background: ${({ theme }) => theme.colors.background.section};
+  width: 56px;
+  height: 56px;
+  border-radius: ${({ theme }) => theme.radius.sm};
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 const FeatureTitle = styled.h4`
@@ -392,7 +560,7 @@ const FeatureDesc = styled.p`
   font-size: ${({ theme }) => theme.typography.size.bodySmall};
   color: ${({ theme }) => theme.colors.text.secondary};
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
 `;
 
 // --- Screenshots & Videos ---
@@ -411,33 +579,20 @@ const FeaturedMedia = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid ${({ theme }) => theme.colors.border.light};
+  box-shadow: ${({ theme }) => theme.shadows.sm};
 `;
 
 const FeaturedImage = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform ${({ theme }) => theme.transitions.slow};
+
+  &:hover {
+    transform: scale(1.03);
+  }
 `;
-
-// const PlayButton = styled.div`
-//   position: absolute;
-//   width: 72px;
-//   height: 72px;
-//   border-radius: 50%;
-//   background: rgba(255, 255, 255, 0.95);
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   font-size: 28px;
-//   color: ${({ theme }) => theme.colors.primary};
-//   cursor: pointer;
-//   box-shadow: ${({ theme }) => theme.shadows.md};
-//   transition: transform ${({ theme }) => theme.transitions.normal};
-
-//   &:hover {
-//     transform: scale(1.1);
-//   }
-// `;
 
 const ThumbnailsGrid = styled.div`
   display: grid;
@@ -455,10 +610,12 @@ const ThumbCard = styled.div`
   border: 1px solid ${({ theme }) => theme.colors.border.light};
   cursor: pointer;
   transition: all ${({ theme }) => theme.transitions.normal};
+  background: ${({ theme }) => theme.colors.background.card};
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary};
     box-shadow: ${({ theme }) => theme.shadows.sm};
+    transform: translateY(-3px);
   }
 `;
 
@@ -473,13 +630,26 @@ const TechGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.sm};
+  margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
 const TechCategory = styled.h4`
   font-size: ${({ theme }) => theme.typography.size.body};
   font-weight: ${({ theme }) => theme.typography.weight.semiBold};
-  color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.text.primary};
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 16px;
+    background: ${({ theme }) => theme.colors.primary};
+    border-radius: 2px;
+  }
 `;
 
 const TechTags = styled.div`
@@ -493,8 +663,18 @@ const TechTag = styled.span`
   color: ${({ theme }) => theme.colors.text.primary};
   font-size: ${({ theme }) => theme.typography.size.bodySmall};
   padding: ${({ theme }) => `${theme.spacing.xxs} ${theme.spacing.sm}`};
-  border-radius: ${({ theme }) => theme.radius.xs};
+  border-radius: ${({ theme }) => theme.radius.round};
   border: 1px solid ${({ theme }) => theme.colors.border.light};
+  transition: all ${({ theme }) => theme.transitions.fast};
+  cursor: default;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.white};
+    border-color: ${({ theme }) => theme.colors.primary};
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px ${({ theme }) => theme.colors.primary}40;
+  }
 `;
 
 // --- Project Info Table ---
@@ -523,7 +703,7 @@ const InfoLabel = styled.span`
 
 const InfoValue = styled.span`
   color: ${({ theme }) => theme.colors.text.primary};
-  font-weight: ${({ theme }) => theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.semiBold};
 `;
 
 // --- Lists (Challenges & Results) ---
@@ -540,15 +720,25 @@ const CheckListItem = styled.li`
   display: flex;
   align-items: flex-start;
   gap: ${({ theme }) => theme.spacing.sm};
-  font-size: ${({ theme }) => theme.typography.size.bodySmall};
+  font-size: ${({ theme }) => theme.typography.size.body};
   color: ${({ theme }) => theme.colors.text.secondary};
-  line-height: 1.5;
+  line-height: 1.6;
+  padding: ${({ theme }) => theme.spacing.sm};
+  border-radius: ${({ theme }) => theme.radius.sm};
+  transition: background ${({ theme }) => theme.transitions.fast};
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.background.section};
+  }
 
   svg {
     color: ${({ theme }) => theme.colors.primary};
-    font-size: 14px;
-    margin-top: 3px;
+    font-size: 18px;
+    margin-top: 2px;
     flex-shrink: 0;
+    background: ${({ theme }) => theme.colors.primary}15;
+    padding: 4px;
+    border-radius: 50%;
   }
 `;
 
@@ -556,18 +746,32 @@ const CheckListItem = styled.li`
 const SidebarCard = styled.div`
   background: ${({ theme }) => theme.colors.background.card};
   border: 1px solid ${({ theme }) => theme.colors.border.light};
+  border-top: 3px solid ${({ theme }) => theme.colors.primary};
   border-radius: ${({ theme }) => theme.radius.md};
   padding: ${({ theme }) => theme.spacing.lg};
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.lg};
+  box-shadow: ${({ theme }) => theme.shadows.xs};
+  transition:
+    box-shadow ${({ theme }) => theme.transitions.normal},
+    transform ${({ theme }) => theme.transitions.normal};
+  animation: ${fadeInUp} 0.6s ease-out forwards;
+  opacity: 0;
+
+  &:hover {
+    box-shadow: ${({ theme }) => theme.shadows.md};
+    transform: translateY(-2px);
+  }
 `;
 
 const SidebarTitle = styled.h3`
   font-family: ${({ theme }) => theme.typography.family.heading};
-  font-size: ${({ theme }) => theme.typography.size.h6};
-  color: ${({ theme }) => theme.colors.primary};
+  font-size: ${({ theme }) => theme.typography.size.h5};
+  color: ${({ theme }) => theme.colors.text.primary};
   margin: 0;
+  padding-bottom: ${({ theme }) => theme.spacing.sm};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border.light};
 `;
 
 const SidebarInfoRow = styled.div`
@@ -579,7 +783,7 @@ const SidebarInfoRow = styled.div`
 
   svg {
     color: ${({ theme }) => theme.colors.primary};
-    font-size: 14px;
+    font-size: 16px;
     width: 16px;
     flex-shrink: 0;
   }
@@ -593,21 +797,24 @@ const SidebarInfoLabel = styled.span`
 
 const SidebarInfoValue = styled.span`
   color: ${({ theme }) => theme.colors.text.primary};
-  font-weight: ${({ theme }) => theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.semiBold};
 `;
 
 const SidebarButtonGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.sm};
+  margin-top: ${({ theme }) => theme.spacing.sm};
 `;
 
 const FullWidthButton = styled(Button)`
   width: 100%;
+  justify-content: center;
 `;
 
 const FullWidthSecondaryButton = styled(SecondaryButton)`
   width: 100%;
+  justify-content: center;
 `;
 
 // --- Highlights ---
@@ -621,19 +828,32 @@ const HighlightItem = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.sm};
+  border-radius: ${({ theme }) => theme.radius.sm};
+  transition: background ${({ theme }) => theme.transitions.fast};
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.background.section};
+  }
 `;
 
 const HighlightIcon = styled.div`
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: ${({ theme }) => theme.radius.sm};
-  background: ${({ theme }) => theme.colors.background.section};
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.colors.background.section},
+    ${({ theme }) => theme.colors.white}
+  );
+  border: 1px solid ${({ theme }) => theme.colors.border.light};
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 22px;
   color: ${({ theme }) => theme.colors.primary};
   flex-shrink: 0;
+  box-shadow: ${({ theme }) => theme.shadows.xs};
 `;
 
 const HighlightValue = styled.div`
@@ -652,6 +872,7 @@ const HighlightLabel = styled.div`
 
 export default function ProjectDetail({ project }: ProjectDetailProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const theme = useTheme();
 
   const nextImage = () => {
     setActiveImageIndex((prev) => (prev + 1) % project.images.length);
@@ -662,8 +883,6 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
       (prev) => (prev - 1 + project.images.length) % project.images.length,
     );
   };
-
-  const theme = useTheme();
 
   return (
     <PageContainer>
@@ -682,17 +901,9 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
           <ButtonGroup>
             <Button>
-              {/* as="a"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer" */}
               Live Demo <FiExternalLink style={{ marginLeft: 8 }} />
             </Button>
             <SecondaryButton>
-              {/* as="a"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noref<errer" */}
               View on Github <FiGithub style={{ marginLeft: 8 }} />
             </SecondaryButton>
             <IconOnlyButton aria-label="Bookmark project">
@@ -781,13 +992,13 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
       <ContentGrid>
         <MainContent>
           {/* Overview */}
-          <Section>
+          <Section style={{ animationDelay: "0.1s" }}>
             <SectionTitle>Overview</SectionTitle>
             <SectionText>{project.overview}</SectionText>
           </Section>
 
           {/* Key Features */}
-          <Section>
+          <Section style={{ animationDelay: "0.2s" }}>
             <SectionTitle>Key Features</SectionTitle>
             <FeaturesGrid>
               {project.keyFeatures.map((feature, index) => (
@@ -801,7 +1012,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           </Section>
 
           {/* Screenshots & Videos */}
-          <Section>
+          <Section style={{ animationDelay: "0.3s" }}>
             <SectionTitle>Screenshots & Videos</SectionTitle>
             <ScreenshotsSection>
               {project.videos.length > 0 ? (
@@ -859,7 +1070,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           </Section>
 
           {/* Technologies Used */}
-          <Section>
+          <Section style={{ animationDelay: "0.4s" }}>
             <SectionTitle>Technologies Used</SectionTitle>
             {project.technologies.map((group, index) => (
               <TechGroup key={index}>
@@ -873,8 +1084,8 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             ))}
           </Section>
 
-          {/* Challenges & Results - Full Width */}
-          <Section>
+          {/* Challenges & Results */}
+          <Section style={{ animationDelay: "0.5s" }}>
             <div
               style={{
                 display: "grid",
@@ -912,7 +1123,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
         {/* Sidebar */}
         <Sidebar>
           {/* Quick Info */}
-          <SidebarCard>
+          <SidebarCard style={{ animationDelay: "0.2s" }}>
             <SidebarTitle>Quick Info</SidebarTitle>
             <SidebarInfoRow>
               <FiPhone />
@@ -935,47 +1146,28 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               <SidebarInfoValue>{project.details.duration}</SidebarInfoValue>
             </SidebarInfoRow>
             <SidebarInfoRow>
-              <FiCheck />
-              <SidebarInfoLabel>Completed</SidebarInfoLabel>
-              <SidebarInfoValue>{project.details.completed}</SidebarInfoValue>
-            </SidebarInfoRow>
-            <SidebarInfoRow>
               <FiCheckCircle />
               <SidebarInfoLabel>Status</SidebarInfoLabel>
               <StatusBadge>{project.details.status}</StatusBadge>
             </SidebarInfoRow>
 
             <SidebarButtonGroup>
-              <FullWidthButton
-              // as="a"
-              // href={project.liveUrl}
-              // target="_blank"
-              // rel="noopener noreferrer"
-              >
+              <FullWidthButton>
                 Live Demo <FiExternalLink style={{ marginLeft: 8 }} />
               </FullWidthButton>
-              <FullWidthSecondaryButton
-              // as="a"
-              // href={project.githubUrl}
-              // target="_blank"
-              // rel="noopener noreferrer"
-              >
+              <FullWidthSecondaryButton>
                 View on Github <FiGithub style={{ marginLeft: 8 }} />
               </FullWidthSecondaryButton>
               {project.documentationUrl && (
-                <FullWidthSecondaryButton
-                //   as="a"
-                //   href={project.documentationUrl}
-                //   target="_blank"
-                //   rel="noopener noreferrer"
-                >
+                <FullWidthSecondaryButton>
                   Documentation <FiFile style={{ marginLeft: 8 }} />
                 </FullWidthSecondaryButton>
               )}
             </SidebarButtonGroup>
           </SidebarCard>
+
           {/* Project Information Card */}
-          <SidebarCard>
+          <SidebarCard style={{ animationDelay: "0.3s" }}>
             <SidebarTitle>Project Information</SidebarTitle>
             <InfoTable>
               <InfoRow>
@@ -996,8 +1188,9 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               </InfoRow>
             </InfoTable>
           </SidebarCard>
-          {/* Technologies */}
-          <SidebarCard>
+
+          {/* Technologies Sidebar */}
+          <SidebarCard style={{ animationDelay: "0.4s" }}>
             <SidebarTitle>Technologies</SidebarTitle>
             {project.technologies.map((group, index) => (
               <TechGroup key={index}>
@@ -1012,7 +1205,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           </SidebarCard>
 
           {/* Highlights */}
-          <SidebarCard>
+          <SidebarCard style={{ animationDelay: "0.5s" }}>
             <SidebarTitle>Highlights</SidebarTitle>
             <HighlightsGrid>
               {project.highlights.map((highlight, index) => (

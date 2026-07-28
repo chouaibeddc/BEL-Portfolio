@@ -2,6 +2,9 @@ import { FaReact } from "react-icons/fa";
 import { SiPython } from "react-icons/si";
 import styled from "styled-components";
 import SectionLabel from "../../../materials/SectionLabel";
+import MyPersonalImage from "../../../assets/images/personel/MyPersonalImage.jpg";
+import SectionTitle from "../../../materials/SectionTitle";
+import { useTranslation } from "react-i18next";
 
 interface DecorativeCircleProps {
   $size: string;
@@ -94,13 +97,13 @@ const ContentWrapper = styled.div`
   }
 `;
 
-const SectionTitle = styled.h2`
-  font-family: ${({ theme }) => theme.typography.family.heading};
-  font-size: ${({ theme }) => theme.typography.size.h2};
-  color: ${({ theme }) => theme.colors.primary};
-  margin: 0;
-  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
-`;
+// const SectionTitle = styled.h2`
+//   font-family: ${({ theme }) => theme.typography.family.heading};
+//   font-size: ${({ theme }) => theme.typography.size.h2};
+//   color: ${({ theme }) => theme.colors.primary};
+//   margin: 0;
+//   line-height: ${({ theme }) => theme.typography.lineHeight.heading};
+// `;
 
 const ContentBlock = styled.div`
   display: flex;
@@ -125,26 +128,24 @@ const BlockText = styled.p`
 `;
 
 export default function About() {
+  const { t } = useTranslation();
   return (
     <AboutSection>
       <Container>
         <ImageWrapper>
-          <DecorativeCircle $size="120px" $top="20%" $left="10%">
+          <DecorativeCircle $size="145px" $top="20%" $left="10%">
             <IconWrapper>
               <FaReact size={30} />
             </IconWrapper>
           </DecorativeCircle>
 
-          <DecorativeCircle $size="100px" $top="5%" $right="15%">
+          <DecorativeCircle $size="135px" $top="5%" $right="15%">
             <IconText>php</IconText>
           </DecorativeCircle>
 
-          <ProfileImage
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop"
-            alt="Profile"
-          />
+          <ProfileImage src={MyPersonalImage} alt="Profile" />
 
-          <DecorativeCircle $size="110px" $bottom="10%" $right="12%">
+          <DecorativeCircle $size="130px" $bottom="5%" $right="15%">
             <IconWrapper>
               <SiPython size={30} />
             </IconWrapper>
@@ -152,35 +153,21 @@ export default function About() {
         </ImageWrapper>
         <ContentWrapper>
           <div>
-            <SectionLabel>About Me</SectionLabel>
-            <SectionTitle>Who Am I</SectionTitle>
+            <SectionLabel>{t("About Section Label")}</SectionLabel>
+            <SectionTitle>{t("About Section Title")}</SectionTitle>
           </div>
 
           <ContentBlock>
-            <BlockText>
-              I've created and updated websites for many different clients. I
-              worked with multiple CMS including WordPress, Joomla, and Drupal,
-              as well as created my own custom website management system in
-              Node.js.
-            </BlockText>
+            <BlockText>{t("About Block 0 Content")}</BlockText>
           </ContentBlock>
           <ContentBlock>
-            <BlockTitle>I Can Develop Anything You Want</BlockTitle>
-            <BlockText>
-              A part of the team that has built the front-end for an
-              enterprise-level web application in AngularJS. I've been a part of
-              a team that has built scalable and performant user interfaces.
-            </BlockText>
+            <BlockTitle>{t("About Block 1 Title")}</BlockTitle>
+            <BlockText>{t("About Block 1 Content")}</BlockText>
           </ContentBlock>
 
           <ContentBlock>
-            <BlockTitle>I Follow Digital Trends</BlockTitle>
-            <BlockText>
-              I've worked with a wide range of technologies, including MS SQL
-              Server and Python. One of my favorite characteristics of a great
-              team is their passion for the work they do, and I strive to bring
-              that same dedication and creativity to every project I build.
-            </BlockText>
+            <BlockTitle>{t("About Block 2 Title")}</BlockTitle>
+            <BlockText>{t("About Block 2 Content")}</BlockText>
           </ContentBlock>
         </ContentWrapper>
       </Container>

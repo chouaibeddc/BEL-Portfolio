@@ -10,6 +10,7 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 const StyledTextArea = styled.textarea<{ $minHeight: string }>`
   width: 100%;
   min-height: ${({ $minHeight }) => $minHeight};
+  outline: 1px solid ${({ theme }) => theme.colors.accent};
 
   padding: ${({ theme }) => `${theme.spacing.md} ${theme.spacing.lg}`};
 

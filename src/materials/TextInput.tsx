@@ -9,6 +9,7 @@ const StyledInput = styled.input`
   padding: ${({ theme }) => `${theme.spacing.md} ${theme.spacing.lg}`};
 
   border: none;
+  outline: 1px solid ${({ theme }) => theme.colors.accent};
   border-radius: ${({ theme }) => theme.radius.sm};
 
   background: ${({ theme }) => theme.colors.white};

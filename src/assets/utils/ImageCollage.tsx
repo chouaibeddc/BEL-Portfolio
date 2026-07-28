@@ -1,6 +1,6 @@
 // src/components/CompaniesSection/ImageCollage.tsx
 
-import styled from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 
 export interface CollageImage {
   src: string;
@@ -12,20 +12,44 @@ interface ImageCollageProps {
   topImage: CollageImage;
   leftImage: CollageImage;
   bottomImage: CollageImage;
+  /** Drives the entrance reveal — pass the result of an inView hook. Defaults
+   *  to true so the component still renders correctly used on its own. */
+  visible?: boolean;
 }
 
 interface SatelliteImageProps {
   $size: string;
-  $top?: string;
-  $bottom?: string;
-  $left?: string;
-  $right?: string;
+  $top: string;
+  $left: string;
+  $delay: number;
+  $visible: boolean;
 }
 
+const reducedMotion = css`
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+`;
+
+/* ---------- motion ---------- */
+
+const spin = keyframes`
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+`;
+
+const float = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+`;
+
+/* ---------- layout ---------- */
+
+/* Fluid width — never exceeds the viewport, so nothing inside can either */
 const Wrapper = styled.div`
   position: relative;
-  width: 100%;
-  max-width: 460px;
+  width: clamp(240px, 78vw, 420px);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
 `;
@@ -33,7 +57,6 @@ const Wrapper = styled.div`
 const BlobWrapper = styled.div`
   position: absolute;
   inset: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,15 +78,27 @@ const BlobInner = styled.div`
   background: ${({ theme }) => theme.colors.background.section};
 `;
 
-const MainImageFrame = styled.div`
+/* Slow dashed ring — the one deliberate signature flourish */
+const OrbitRing = styled.svg<{ $visible: boolean }>`
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: ${({ theme }) => theme.colors.accent};
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  transition: opacity ${({ theme }) => theme.transitions.slow};
+  animation: ${spin} 50s linear infinite;
+  transform-origin: 50% 50%;
 
+  ${reducedMotion}
+`;
+
+const MainImageFrame = styled.div<{ $visible: boolean }>`
+  position: absolute;
   top: 50%;
   left: 50%;
 
-  transform: translate(-50%, -50%);
-
-  width: 84%;
+  width: 80%;
   aspect-ratio: 1;
 
   display: flex;
@@ -72,29 +107,59 @@ const MainImageFrame = styled.div`
 
   border-radius: ${({ theme }) => theme.radius.circle};
   overflow: hidden;
-  box-shadow: ${({ theme }) => theme.shadows.md};
+
+  box-shadow: 0 0 0 6px ${({ theme }) => theme.colors.background.body},
+    ${({ theme }) => theme.shadows.md};
+
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  transform: translate(-50%, -50%) scale(${({ $visible }) => ($visible ? 1 : 0.92)});
+  transition: opacity ${({ theme }) => theme.transitions.slow},
+    transform ${({ theme }) => theme.transitions.slow}, box-shadow ${({ theme }) => theme.transitions.normal};
+
+  &:hover {
+    box-shadow: 0 0 0 6px ${({ theme }) => theme.colors.background.body},
+      ${({ theme }) => theme.shadows.lg};
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform ${({ theme }) => theme.transitions.slow};
   }
+
+  ${reducedMotion}
 `;
 
+/* Anchored by top-left + size only, so top+size and left+size can never
+   exceed 100% — this is what keeps every satellite inside the wrapper. */
 const SatelliteImage = styled.img<SatelliteImageProps>`
   position: absolute;
   top: ${({ $top }) => $top};
-  bottom: ${({ $bottom }) => $bottom};
   left: ${({ $left }) => $left};
-  right: ${({ $right }) => $right};
-
   width: ${({ $size }) => $size};
   height: ${({ $size }) => $size};
 
   border-radius: ${({ theme }) => theme.radius.circle};
-  overflow: hidden;
-  width: 44%;
-  height: 44%;
+  object-fit: cover;
+
+  box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.background.body},
+    ${({ theme }) => theme.shadows.sm};
+
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  transform: scale(${({ $visible }) => ($visible ? 1 : 0.7)});
+  transition: opacity ${({ theme }) => theme.transitions.slow},
+    transform ${({ theme }) => theme.transitions.slow};
+  transition-delay: ${({ $visible, $delay }) => ($visible ? `${$delay}s` : "0s")};
+
+  animation: ${float} 5s ease-in-out infinite;
+  animation-delay: ${({ $delay }) => `${$delay}s`};
+
+  ${reducedMotion}
 `;
 
 export default function ImageCollage({
@@ -102,6 +167,7 @@ export default function ImageCollage({
   topImage,
   leftImage,
   bottomImage,
+  visible = true,
 }: ImageCollageProps) {
   return (
     <Wrapper>
@@ -109,30 +175,57 @@ export default function ImageCollage({
         <BlobInner />
         <BlobOuter />
       </BlobWrapper>
-      <MainImageFrame>
-        <img src={mainImage.src} alt={mainImage.alt} />
+
+      <OrbitRing $visible={visible} viewBox="0 0 100 100" aria-hidden="true">
+        <circle
+          cx="50"
+          cy="50"
+          r="46"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.6"
+          strokeDasharray="2 6"
+          strokeLinecap="round"
+          opacity="0.5"
+        />
+      </OrbitRing>
+
+      <MainImageFrame $visible={visible}>
+        <img src={mainImage.src} alt={mainImage.alt} loading="lazy" decoding="async" />
       </MainImageFrame>
 
       <SatelliteImage
-        $size="30%"
-        $bottom="70%"
-        $left="58%"
+        $size="27%"
+        $top="2%"
+        $left="66%"
+        $delay={0.15}
+        $visible={visible}
         src={topImage.src}
         alt={topImage.alt}
+        loading="lazy"
+        decoding="async"
+      />
+      <SatelliteImage
+        $size="24%"
+        $top="40%"
+        $left="0%"
+        $delay={0.3}
+        $visible={visible}
+        src={leftImage.src}
+        alt={leftImage.alt}
+        loading="lazy"
+        decoding="async"
       />
       <SatelliteImage
         $size="26%"
-        $top="30%"
-        $right="74%"
-        src={leftImage.src}
-        alt={leftImage.alt}
-      />
-      <SatelliteImage
-        $size="28%"
-        $top="70%"
-        $left="68%"
+        $top="72%"
+        $left="60%"
+        $delay={0.45}
+        $visible={visible}
         src={bottomImage.src}
         alt={bottomImage.alt}
+        loading="lazy"
+        decoding="async"
       />
     </Wrapper>
   );

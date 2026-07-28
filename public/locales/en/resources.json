@@ -1,0 +1,91 @@
+{
+  "Global My Full Name": "Bouchaib EL KHYATI",
+  "Global Title": "Full-Stack Software Developer",
+
+  "Hero Greeting": "Hello, I'm",
+  "Hero Description": "I build modern web applications using React, Spring Boot, Node.js,and PostgreSQL. I enjoy creating scalable, responsive, and user-friendly software.",
+  "Hero Button About Me": "About Me",
+  "Hero Button Contact Me": "Contact Me",
+
+  "About Section Label": "About Me",
+  "About Section Title": "Who Am I",
+  "About Block 0 Content": "I've created and updated websites for many different clients. I worked with multiple CMS including WordPress, Joomla, and Drupal, as well as created my own custom website management system in Node.js.",
+  "About Block 1 Title": "I Can Develop Anything You Want",
+  "About Block 1 Content": "A part of the team that has built the front-end for an enterprise-level web application in AngularJS. I've been a part of a team that has built scalable and performant user interfaces.",
+  "About Block 2 Title": "I Follow Digital Trends",
+  "About Block 2 Content": "I've worked with a wide range of technologies, including MS SQL Server and Python. One of my favorite characteristics of a great team is their passion for the work they do, and I strive to bring that same dedication and creativity to every project I build.",
+
+  "Companies Section Label": "Companies Worked",
+  "Companies Heading": "Companies I Have Work With",
+  "Companies Description": "I've been working as web developer for the past two years & have experience in multiple frameworks. I'm passionate about creating high quality products and beautiful user interfaces, giving my users the best experience they could possibly expect.",
+
+  "ContactForm Section Label": "Contact",
+  "ContactForm Heading": "Get in Touch",
+  "ContactForm Subtitle": "Have a project in mind or just want to say hello? Send a message and I'll get back to you within 24 hours.",
+  "ContactForm Label Name": "Your name",
+  "ContactForm Label Email": "Email address",
+  "ContactForm Label Message": "Message",
+  "ContactForm Sending": "Sending",
+  "ContactForm Send": "Send Message",
+  "ContactForm Replies within": "Replies within 24h",
+  "ContactForm Info Stay Private": "Your info stays private",
+  "ContactForm Message Sent": "Message sent — I'll be in touch soon.",
+  "ContactForm Something Wrong": "Something went wrong. Please try again.",
+  "ContactForm Availability": "Available for new projects",
+
+  "Projects Section Label": "Projects",
+  "Projects Heading": "Things I Have Built",
+  "Projects Description": "A selection of real-world and personal projects. Click a card to see the full case study.",
+  "Projects Real": "Real project",
+  "Projects Personal": "Personal project",
+
+  "Services Section Label ": "Services",
+  "Services Section Title": "What I Provide",
+  "Services Description": "I offer high-quality services to help your business grow. From web design to development, SEO, and security, I've got you covered with modern solutions tailored to your needs.",
+  "Services Learn More": "Learn More",
+  "Services": [
+    {
+      "icon": "FiMonitor",
+      "title": "Web Design",
+      "description": "Crafting visually stunning, user-centric interfaces that provide seamless experiences across all devices and platforms."
+    },
+    {
+      "icon": "FiCode",
+      "title": "Web Development",
+      "description": "Modern React, Node.js and TypeScript applications built for performance, scalability, and maintainability."
+    },
+    {
+      "icon": "FiTrendingUp",
+      "title": "SEO Specialist",
+      "description": "Data-driven optimization strategies to improve your search engine rankings and drive sustainable organic traffic growth."
+    },
+    {
+      "icon": "FiShield",
+      "title": "Security Expert",
+      "description": "Comprehensive security audits and robust protection mechanisms to safeguard your applications and sensitive user data."
+    }
+  ],
+
+  "Skills Section Label": "",
+  "Skills Section Title": "",
+  "Skills Description": "",
+  "Skills": [
+    {
+      "title": "Web Development",
+      "icon": "FiCode",
+      "skills": ["React", "HTML", "CSS", "NodeJS", "JEE", "Spring Framework"]
+    },
+    {
+      "title": "Languages",
+      "icon": "FiTerminal",
+      "skills": ["JavaScript", "TypeScript", "Java", "Python", "Go", "C", "C++"]
+    }
+  ],
+
+  "Stats Years Experience": "Years Experience",
+  "Stats Projects Done": "Projects Done",
+  "Stats Happy Clients": "Happy Clients",
+  "Stats Get Awards": "Get Awards",
+
+  "": ""
+}

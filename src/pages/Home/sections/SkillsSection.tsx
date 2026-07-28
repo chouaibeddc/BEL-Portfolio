@@ -1,11 +1,11 @@
 // src/components/SkillsSection/SkillsSection.tsx
 
 import styled from "styled-components";
-import { FiCode, FiTerminal } from "react-icons/fi";
-
 import SectionLabel from "../../../materials/SectionLabel";
 import SkillCategoryCard from "../../../assets/skills/SkillCategoryCard";
 import type { SkillCategory } from "../../../assets/skills/skills.types";
+import SectionTitle from "../../../materials/SectionTitle";
+import { useTranslation } from "react-i18next";
 
 const Section = styled.section`
   padding: ${({ theme }) => theme.spacing.section} 0;
@@ -29,15 +29,6 @@ const Header = styled.div`
   margin: 0 auto ${({ theme }) => theme.spacing.xxl};
 `;
 
-const Heading = styled.h2`
-  font-family: ${({ theme }) => theme.typography.family.heading};
-  font-size: ${({ theme }) => theme.typography.size.h3};
-  font-weight: ${({ theme }) => theme.typography.weight.regular};
-  color: ${({ theme }) => theme.colors.primary};
-  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
-  margin: 0;
-`;
-
 const Description = styled.p`
   font-family: ${({ theme }) => theme.typography.family.body};
   font-size: ${({ theme }) => theme.typography.size.body};
@@ -58,43 +49,24 @@ const Grid = styled.div`
   }
 `;
 
-const DEFAULT_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Web Development",
-    icon: FiCode,
-    skills: ["React", "HTML", "CSS", "NodeJS", "JEE", "Spring Framework"],
-  },
-  {
-    title: "Languages",
-    icon: FiTerminal,
-    skills: ["JavaScript", "TypeScript", "Java", "Python", "Go", "C", "C++"],
-  },
-];
+type SkillsCategorysArray = Array<SkillCategory>;
 
-interface SkillsSectionProps {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  categories?: SkillCategory[];
-}
-
-export default function SkillsSection({
-  eyebrow = "What I Know",
-  title = "Skills & Technologies",
-  description,
-  categories = DEFAULT_CATEGORIES,
-}: SkillsSectionProps) {
+export default function SkillsSection() {
+  const { t } = useTranslation();
+  const categories: SkillsCategorysArray = t("Skills", {
+    returnObjects: true,
+  }) as SkillsCategorysArray;
   return (
     <Section>
       <Container>
         <Header>
-          <SectionLabel>{eyebrow}</SectionLabel>
-          <Heading>{title}</Heading>
-          {description ? <Description>{description}</Description> : null}
+          <SectionLabel>{t("Skills Section Label")}</SectionLabel>
+          <SectionTitle>{t("Skills Section Title")}</SectionTitle>
+          <Description>{t("Skills Description")}</Description>
         </Header>
 
         <Grid>
-          {categories.map((category) => (
+          {categories.map((category: SkillCategory) => (
             <SkillCategoryCard key={category.title} category={category} />
           ))}
         </Grid>

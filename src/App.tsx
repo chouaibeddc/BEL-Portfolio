@@ -5,6 +5,7 @@ import Header from "./componets/Header";
 import Footer from "./componets/Footer";
 import Home from "./pages/Home";
 import Project from "./pages/Project";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 export default function App() {
   return (
@@ -12,7 +13,13 @@ export default function App() {
       <GlobalStyle />
       <>
         <Header />
-        <Home />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/project/:id" element={<Project />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </BrowserRouter>
         <Footer />
       </>
     </ThemeProvider>
